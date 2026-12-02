@@ -8,7 +8,7 @@ PCBLoop 是一个面向 AI 辅助 PCB 设计的开源项目。我们将实际人
 
 你可以用它协助器件整理、封装与引脚网络核查、布局布线规划，以及 DRC 问题处理。每次只需说明工程位置、任务目标和允许修改的范围，便能复用这套流程，减少重复交代规则和恢复上下文的负担。
 
-当前版本为 **`v0.3.0-local-memory`**。已提供协作流程 Skill、安装器、样本格式草案、本地验证工具和可运行的案例数据库；实际 CAD 读写需要另外连接设计工具，首个计划集成的平台是嘉立创EDA专业版。
+**`v2.0.0`** 增加按负载分段选电源线宽、局部供电铜区、就近下地、手焊布局、端子直连及成组布线。版本也包含嘉立创只读探测、网表与 DRC 核验、KiCad 走线及参考面检查，以及 Altium 导入验收。 [功率与信号](skills/pcbloop/references/power-and-signals.md) · [摆放和走线](skills/pcbloop/references/placement-routing.md) · [只读核验](skills/pcbloop/references/verification.md)
 
 ## 这个 Skill 能帮你做什么
 

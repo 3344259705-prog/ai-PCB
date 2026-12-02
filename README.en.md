@@ -8,7 +8,7 @@ PCBLoop is an open-source project for AI-assisted PCB design. It turns lessons f
 
 Use it to help with component preparation, footprint and pin-net review, layout and routing planning, and DRC issue handling. Provide the project location, task and permitted changes so the agent can follow a consistent workflow without repeatedly rebuilding the same context.
 
-The current release, **`v0.3.0-local-memory`**, includes the workflow skill, an installer, a draft episode format, local validation tools and a working local case database. Actual CAD access requires separate tools. The first planned integration is 嘉立创EDA专业版 (EasyEDA Professional Edition).
+**`v2.0.0`** adds guidance for sizing power trunks and branches by their loads, using local power copper, reaching ground planes near pads, allowing room for hand soldering, and routing connectors and signal groups cleanly. It also includes read-only EasyEDA probes, netlist and DRC checks, KiCad trace and reference-plane inspection, and Altium import verification. [Power and signals](skills/pcbloop/references/power-and-signals.md) · [Placement and routing](skills/pcbloop/references/placement-routing.md) · [Verification](skills/pcbloop/references/verification.md)
 
 ## What the skill helps with
 

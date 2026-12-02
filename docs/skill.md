@@ -2,7 +2,7 @@
 
 PCBLoop现在有一个可以安装的**工作流程Skill**：[`skills/pcbloop/SKILL.md`](../skills/pcbloop/SKILL.md)。它从人机PCB协作中提炼执行逻辑，不包含真实板卡、私人对话、历史UUID或可重放的旧布线脚本。
 
-Skill负责约束和执行方法；实际读写CAD仍需要单独可用的连接器/API或UI工具。安装Skill不会获得CAD权限、接通桥接服务或自动上传样本，也不会训练模型。
+Skill 提供协作流程和只读核验脚本。实时操作依赖已连接且获准使用的 CAD 工具。嘉立创身份探测复用官方桥接，网表、保护项和 DRC 证据核验可离线运行。操作说明见[只读核验](../skills/pcbloop/references/verification.md)。
 
 ## 安装到Codex
 
@@ -65,16 +65,18 @@ python tools/install_skill.py --skills-dir ./local-skills
 | 工况未知导致乱猜规则或停止所有工作 | 记录未知项，查证原版与资料，推进有依据的局部工作，限制额定结论 |
 | 长会话结束后无法恢复 | 原生保存、三份报告和自包含续接提示词 |
 
-这些是给AI的执行要求，不是已经实现的自动守卫。Skill格式/安装测试不证明CAD结果安全；真实工程仍需实际检查。
+写前基线比较和改后证据核验由脚本提供。调用这些检查和按结果继续操作由 Skill 流程负责。
 
 ## 当前验证范围
 
-格式按Skill Creator工具检查；安装器测试覆盖完整复制、重复安装、保留个人修改和拒绝非法包。尚未完成多模型/多板卡的独立行为评测；不能把文档校验当成自动布线或实板验证。
+格式按 Skill Creator 工具检查。安装器测试覆盖完整复制、重复安装、保留个人修改和拒绝非法包。`tests/test_cad_verification.py` 覆盖 12 个离线工作场景及证据完整性。原生 CAD 端到端验证按项目另行记录。
 
 ## 文件职责
 
 - `SKILL.md`：任务选择、现场基线、批次循环、失败处理、报告和数据边界。
 - `references/easyeda.md`：仅嘉立创连接、单位、Fill/NetTie、对象ID和飞线显示相关任务时读取。
+- `references/verification.md`：使用 `scripts/` 下的只读探测和证据核验命令。
+- `references/altium-import.md`：明确要求导出或审计迁移时使用的验收流程。
 - `references/power-and-signals.md`：功率/驱动/Kelvin与多地网络相关任务时读取。
 - `references/checkpoint-and-handoff.md`：保存、A～F报告和续接。
 - `assets/project-brief.template.md`：本地项目简报，不作为强制填表门槛。
